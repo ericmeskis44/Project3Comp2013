@@ -1,5 +1,6 @@
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import type { JwtPayload } from "jwt-decode";
+import type { ClothingProduct } from "../data/data";
 
 export interface AuthFormData {
   username: string;
@@ -18,10 +19,10 @@ export interface UseAuthFormReturn {
   postResponse: string;
   loading: boolean;
   handleOnChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleOnSubmit: (e: ChangeEvent<HTMLFormElement>) => void;
+  handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
 }
 
-export interface FormComponentProps extends UseAuthFormReturn {
+export interface AuthFormComponentProps extends UseAuthFormReturn {
   currentPage: string;
   nextPage: AuthMode;
 }
@@ -33,3 +34,58 @@ export interface AuthToken extends JwtPayload {
   username: string;
   role: UserRole;
 }
+
+
+export interface ItemsContainerProps {
+  mode: CardMode;
+  products: ClothingProduct[];
+  itemsQuantity?: ItemsQuantity[];
+  handleAdjustQuantityCounter?: (
+    id: number,
+    delta: number,
+    quantity: number,
+  ) => void;
+  handleAddToCheckout?: (
+    id: number,
+    image: string,
+    name: string,
+    quantity: number,
+    userQuantity: number,
+    price: number,
+  ) => void;
+  handleDeleteClothesItem?: (id: number) => void;
+  handleEditClothesItem?: (id: number) => void;
+}
+
+export interface ItemsQuantity {
+  id: number;
+  userQuantity: number;
+  remainQuantity: number;
+}
+
+export interface CheckoutItem {
+  id: number;
+  name: string;
+  price: number;
+  userQuantity: number;
+  quantity: number;
+  image: string;
+}
+
+export interface CheckoutContainerProps {
+  checkoutItems: CheckoutItem[];
+  checkoutTotal: number;
+  handleRemoveFromCheckout: (id: number) => void;
+  handleEmptyCheckout: () => void;
+}
+
+export interface FormComponentProps {
+  clothesArticle: ClothingProduct;
+  responseMessage: string;
+  handleOnChange: (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
+  handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+}
+
+export type CardMode = "public" | "admin" | "customer";

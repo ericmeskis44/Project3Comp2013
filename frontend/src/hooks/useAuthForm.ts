@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Cookies from "js-cookie";
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import type {
   AuthFormData,
   AuthMode,
@@ -27,13 +27,13 @@ export default function useAuthForm(mode: AuthMode): UseAuthFormReturn {
 
   // Match each input's name to its state field, preserving the other field.
   const handleOnChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormData((prevData: any) => ({
+    setFormData((prevData: AuthFormData) => ({
       ...prevData,
       [e.target.name]: e.target.value,
     }));
   };
 
-  const handleOnSubmit = async (e: ChangeEvent<HTMLFormElement>) => {
+  const handleOnSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     // Prevent a full page reload and clear feedback from the previous attempt.
     e.preventDefault();
     setLoading(true);

@@ -292,6 +292,7 @@ export default function ThriftHappensApp() {
       <div className="MainAppBody">
         <ItemsContainer
           products={products}
+          mode="customer"
           itemsQuantity={itemsQuantity}
           handleAdjustQuantityCounter={handleAdjustQuantityCounter}
           handleAddToCheckout={handleAddToCheckout}

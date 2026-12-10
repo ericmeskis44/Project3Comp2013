@@ -1,7 +1,7 @@
-import FormComponent from "./FormComponent";
+import AuthFormComponent from "./AuthFormComponent";
 import useAuthForm from "../hooks/useAuthForm";
 
 export default function RegisterPage() {
   const auth = useAuthForm("register");
-  return <FormComponent {...auth} currentPage="Register" nextPage="login" />;
+  return <AuthFormComponent {...auth} currentPage="Register" nextPage="login" />;
 }
